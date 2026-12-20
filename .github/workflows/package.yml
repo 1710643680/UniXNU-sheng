@@ -264,7 +264,7 @@ jobs:
               print('::add-mask::' + url)
               if not url.startswith('https://') or len(digest) != 64 or any(c not in '0123456789abcdef' for c in digest):
                   raise SystemExit('A seed URL requires HTTPS and its SHA-256')
-              with urllib.request.urlopen(url, timeout=120) as source:
+              with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'}), timeout=120) as source:
                   data = source.read(64 * 1024 * 1024 + 1)
               if len(data) > 64 * 1024 * 1024 or hashlib.sha256(data).hexdigest() != digest:
                   raise SystemExit('Seed size or SHA-256 mismatch')
